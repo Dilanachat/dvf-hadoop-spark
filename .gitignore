@@ -1,0 +1,5 @@
+# Données brutes DVF (plus de 500 Mo), à retélécharger avec scripts/01_telecharger.sh
+donnees/
+
+.DS_Store
+__pycache__/
