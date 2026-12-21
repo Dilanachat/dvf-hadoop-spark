@@ -26,5 +26,12 @@ df.withColumn("prix", F.col("valeur_fonciere").cast("double")) \
   .select("id_mutation", "date_mutation", "nom_commune", "prix", "type_local", "nature_mutation") \
   .show(10, truncate=False)
   
-df.groupBy("nature_mutation").count().orderBy("count", ascending=False).show(truncate=False) 
+df.groupBy("nature_mutation").count().orderBy("count", ascending=False).show(truncate=False)
+
+# une vente qui a plusieurs lignes
+multi = df.groupBy("id_mutation").count().filter("count > 3").first()["id_mutation"]
+df.filter(F.col("id_mutation") == multi) \
+  .select("id_mutation", "date_mutation", "valeur_fonciere", "type_local", "surface_reelle_bati", "nombre_pieces_principales") \
+  .show(truncate=False)
+   
 spark.stop()
