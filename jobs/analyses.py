@@ -62,8 +62,4 @@ spark.stop()
 
 
 
-git add Readme.md
-git commit -m "README : pipeline, choix de nettoyage, résultats et lancement"
 
-git push -u origin analyses
-gh pr create --base main --title "Analyses du prix au m²" --body "Prix médian par département, évolution 2021-2025 (France et Paris), classement des villes en 2025. À relire après la PR #2."
