@@ -52,6 +52,7 @@ services:
       - ./jobs:/opt/jobs:ro
 
   spark-worker1:
+    restart: unless-stopped
     image: apache/spark:3.5.10-java17-python3
     hostname: spark-worker1
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 1g
@@ -64,6 +65,7 @@ services:
       - ./config:/opt/hadoop-conf:ro
 
   spark-worker2:
+    restart: unless-stopped
     image: apache/spark:3.5.10-java17-python3
     hostname: spark-worker2
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 1g
